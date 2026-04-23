@@ -15,11 +15,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+// 1. Crear los Roles (Departamentos)
+    $roles = ['Admin', 'Sales', 'Purchasing', 'Warehouse', 'Route'];
+    foreach ($roles as $role) {
+        \App\Models\Role::create(['name' => $role]);
+    }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+    // 2. Crear el Usuario Administrador inicial
+    \App\Models\User::create([
+        'name' => 'Admin Halcon',
+        'email' => 'admin@halcon.com',
+        'password' => bcrypt('password123'),
+        'role_id' => 1, // El ID 1 es Admin
+        'is_active' => true,
+    ]);
     }
 }
